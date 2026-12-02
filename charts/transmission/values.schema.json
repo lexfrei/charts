@@ -364,6 +364,15 @@
       "description": "Duration in seconds the pod needs to terminate gracefully",
       "minimum": 0
     },
+    "hostNetwork": {
+      "type": "boolean",
+      "description": "Run the pod in the host network namespace"
+    },
+    "dnsPolicy": {
+      "type": "string",
+      "description": "DNS policy for the pod",
+      "enum": ["", "ClusterFirst", "ClusterFirstWithHostNet", "Default"]
+    },
     "persistence": {
       "type": "object",
       "properties": {

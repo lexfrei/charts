@@ -458,3 +458,51 @@ tests:
       - equal:
           path: spec.template.spec.terminationGracePeriodSeconds
           value: 0
+
+  # hostNetwork and dnsPolicy tests
+  - it: should not set hostNetwork by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.hostNetwork
+
+  - it: should set hostNetwork when enabled
+    set:
+      hostNetwork: true
+    asserts:
+      - equal:
+          path: spec.template.spec.hostNetwork
+          value: true
+
+  - it: should not set dnsPolicy by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.dnsPolicy
+
+  - it: should set dnsPolicy when specified
+    set:
+      dnsPolicy: ClusterFirstWithHostNet
+    asserts:
+      - equal:
+          path: spec.template.spec.dnsPolicy
+          value: ClusterFirstWithHostNet
+
+  - it: should reject a non-boolean hostNetwork
+    set:
+      hostNetwork: "yes"
+    asserts:
+      - failedTemplate:
+          errorPattern: hostNetwork
+
+  - it: should reject an unknown dnsPolicy
+    set:
+      dnsPolicy: Bogus
+    asserts:
+      - failedTemplate:
+          errorPattern: dnsPolicy
+
+  - it: should reject dnsPolicy None, which needs a dnsConfig the chart does not expose
+    set:
+      dnsPolicy: None
+    asserts:
+      - failedTemplate:
+          errorPattern: dnsPolicy
