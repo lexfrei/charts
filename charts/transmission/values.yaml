@@ -135,6 +135,18 @@ readinessProbe:
 # @default -- Kubernetes default (30 seconds)
 terminationGracePeriodSeconds:
 
+# -- Run the pod in the host network namespace. Local Peer Discovery is
+# multicast sent with TTL 1, so it only reaches LAN peers from the host
+# network. The web UI and RPC port then listen on the node address as well,
+# and a NetworkPolicy may no longer apply to the pod, depending on the CNI.
+hostNetwork: false
+
+# -- DNS policy for the pod. Use `ClusterFirstWithHostNet` together with
+# `hostNetwork` to keep resolving cluster names. `None` is not offered: it
+# needs a dnsConfig, which this chart does not expose.
+# @default -- Kubernetes default (`ClusterFirst`)
+dnsPolicy: ""
+
 # -- Persistence configuration
 persistence:
   # -- Config volume configuration

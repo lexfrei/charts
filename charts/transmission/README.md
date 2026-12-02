@@ -1,6 +1,6 @@
 # transmission
 
-![Version: 1.8.1](https://img.shields.io/badge/Version-1.8.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.1.4](https://img.shields.io/badge/AppVersion-4.1.4-informational?style=flat-square)
+![Version: 1.9.0](https://img.shields.io/badge/Version-1.9.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.1.4](https://img.shields.io/badge/AppVersion-4.1.4-informational?style=flat-square)
 
 ## 📊 Status & Metrics
 
@@ -38,12 +38,12 @@ This chart is published to GitHub Container Registry (GHCR) as an OCI artifact.
 # Install from GHCR
 helm install transmission \
   oci://ghcr.io/lexfrei/charts/transmission \
-  --version 1.8.1
+  --version 1.9.0
 
 # Install with custom values
 helm install transmission \
   oci://ghcr.io/lexfrei/charts/transmission \
-  --version 1.8.1 \
+  --version 1.9.0 \
   --values values.yaml
 ```
 
@@ -53,7 +53,7 @@ This chart is signed with [cosign](https://github.com/sigstore/cosign) using key
 
 ```bash
 cosign verify \
-  ghcr.io/lexfrei/charts/transmission:1.8.1 \
+  ghcr.io/lexfrei/charts/transmission:1.9.0 \
   --certificate-identity "https://github.com/lexfrei/charts/.github/workflows/publish-oci.yaml@refs/heads/master" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 ```
@@ -69,6 +69,7 @@ helm delete transmission
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| dnsPolicy | string | Kubernetes default (`ClusterFirst`) | DNS policy for the pod. Use `ClusterFirstWithHostNet` together with `hostNetwork` to keep resolving cluster names. `None` is not offered: it needs a dnsConfig, which this chart does not expose. |
 | env | object | `{"PGID":"1000","PUID":"1000","TZ":"Europe/Moscow"}` | Environment variables for Transmission container |
 | env.PGID | string | `"1000"` | Group ID to run as |
 | env.PUID | string | `"1000"` | User ID to run as |
@@ -79,6 +80,7 @@ helm delete transmission
 | extraVolumeMounts | list | [] | Extra volume mounts for the container |
 | extraVolumes | list | [] | Extra volumes to add to the pod (raw Kubernetes volume specs) |
 | fullnameOverride | string | `""` |  |
+| hostNetwork | bool | `false` | Run the pod in the host network namespace. Local Peer Discovery is multicast sent with TTL 1, so it only reaches LAN peers from the host network. The web UI and RPC port then listen on the node address as well, and a NetworkPolicy may no longer apply to the pod, depending on the CNI. |
 | httpRoute | object | `{"annotations":{},"enabled":false,"hostnames":["transmission.example.com"],"parentRefs":[{"name":"gateway","namespace":"gateway-system"}],"rules":[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}` | HTTPRoute configuration (Gateway API) |
 | httpRoute.hostnames | list | `["transmission.example.com"]` | Hostnames for the route |
 | httpRoute.parentRefs | list | `[{"name":"gateway","namespace":"gateway-system"}]` | Parent Gateway references |
