@@ -107,7 +107,7 @@ jobs:
           # setup-helm release lookup flakes, and `helm plugin install --verify`
           # below is a Helm 4-only flag, so that fallback fails the job.
           # renovate: datasource=github-releases depName=helm/helm
-          version: v4.3.2
+          version: v4.3.3
 
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
